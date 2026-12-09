@@ -13,7 +13,7 @@
       "version": "1.1.12",
       "author": "小花生",
       "icon": "https://icon-2.ee.frcfwb.cn/no/icon-192x192.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/91short.js?v=1112"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/91short.js"
     },
     {
       "id": "forward.mrds66.xhs",
@@ -23,7 +23,7 @@
       "version": "1.0.21",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/mrds.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/mrds66.js?v=1021"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/mrds66.js"
     },
     {
       "id": "forward.91porn.xhs",
@@ -33,7 +33,7 @@
       "version": "1.0.10",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/91porn.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/91porn.js?v=1010"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/91porn.js"
     },
     {
       "id": "forward.twihub.xhs",
@@ -43,7 +43,7 @@
       "version": "1.0.8",
       "author": "小花生",
       "icon": "https://twihub.link/apple-touch-icon.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/twihub.js?v=108"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/twihub.js"
     },
     {
       "id": "forward.chigua.xhs",
@@ -53,7 +53,7 @@
       "version": "1.4.6",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/51cg.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/chigua.js?v=146"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/chigua.js"
     },
     {
       "id": "forward.huangguoai.xhs",
@@ -63,7 +63,7 @@
       "version": "1.0.24",
       "author": "小花生",
       "icon": "https://huangguoai.com/apple-touch-icon.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/huangguoai.js?v=1024"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/huangguoai.js"
     },
     {
       "id": "forward.57cg.xhs",
@@ -73,7 +73,7 @@
       "version": "1.0.2",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/57cg.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/57cg.js?v=102"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/57cg.js"
     },
     {
       "id": "forward.rou07.xhs",
@@ -83,7 +83,7 @@
       "version": "1.0.3",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/rou07.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/rou07.js?v=103"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/rou07.js"
     },
     {
       "id": "forward.madou.xhs",
@@ -93,7 +93,7 @@
       "version": "1.0.2",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/madou.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/madou.js?v=102"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/madou.js"
     },
     {
       "id": "forward.th91.xhs",
@@ -103,7 +103,7 @@
       "version": "1.0.1",
       "author": "小花生",
       "icon": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
-      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/th91.js?v=101"
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/th91.js"
     }
   ]
 }
