@@ -60,7 +60,7 @@
       "title": "短剧-黄果短剧",
       "description": "黄果短剧（自建）· 热门推荐视频/最近上新/黄果原创/AI短剧/AI漫剧/排行榜/专题/标签/搜索，封面走自建中转解密，播放现取签名流",
       "requiredVersion": "0.0.7",
-      "version": "1.0.25",
+      "version": "1.0.26",
       "author": "小花生",
       "icon": "https://huangguoai.com/apple-touch-icon.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/huangguoai.js"
@@ -80,7 +80,7 @@
       "title": "国产-肉视频",
       "description": "肉视频（自建）· 首页推荐/最新/热门/短剧/自拍流出/国产AV/探花/日本/麻豆传媒/OnlyFans/标签/搜索 · 直连取流、详情只放视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/rou07.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/rou07.js"
