@@ -47,10 +47,10 @@
     },
     {
       "id": "forward.chigua.xhs",
-      "title": "51吃瓜 · 自建",
+      "title": "国产-51吃瓜",
       "description": "51吃瓜网 · 首页/今日吃瓜/AI短剧/全站分类 + 搜索 · 详情只保留视频流，封面为加密图需自备中转",
       "requiredVersion": "0.0.7",
-      "version": "1.4.6",
+      "version": "1.4.7",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/51cg.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/chigua.js"
