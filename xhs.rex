@@ -100,7 +100,7 @@
       "title": "国产-探花91精选",
       "description": "探花91精选（自建）",
       "requiredVersion": "0.0.7",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": "小花生",
       "icon": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/th91.js"
