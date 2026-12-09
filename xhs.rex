@@ -104,6 +104,16 @@
       "author": "小花生",
       "icon": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/th91.js"
+    },
+    {
+      "id": "forward.pikpakfans.xhs",
+      "title": "AV-PikPak资源导航",
+      "description": "PikPak 分享资源目录（MyFans/OnlyFans/FC2/Twitter/Cosplay/华语名优/日本AV/AI短剧）· 点开直接播 · 可选 PikPak 凭证",
+      "requiredVersion": "0.0.7",
+      "version": "1.0.0",
+      "author": "小花生",
+      "icon": "https://xhs-icons.hsf134520.workers.dev/pikpakfans.png",
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/pikpakfans.js"
     }
   ]
 }
