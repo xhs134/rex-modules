@@ -110,7 +110,7 @@
       "title": "AV-PikPak资源导航",
       "description": "PikPak 分享资源目录（MyFans/OnlyFans/FC2/Twitter/Cosplay/华语名优/日本AV/AI短剧）· 点开直接播 · 可选 PikPak 凭证",
       "requiredVersion": "0.0.7",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/pikpak-circle.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/pikpakfans.js"
@@ -120,7 +120,7 @@
       "title": "AV-LTX资源库",
       "description": "Jasna-LTX 去码资源库（评分/热门/推荐/最新入库/中文字幕/磁力/搜索）· 115 云下载后直接播 · 需填 115 Cookie",
       "requiredVersion": "0.0.7",
-      "version": "1.0.17",
+      "version": "1.0.18",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/ltx115.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/ltx115.js"
