@@ -110,7 +110,7 @@
       "title": "AV-PikPak资源导航",
       "description": "PikPak 分享资源目录（MyFans/OnlyFans/FC2/Twitter/Cosplay/华语名优/日本AV/AI短剧）· 点开直接播 · 可选 PikPak 凭证",
       "requiredVersion": "0.0.7",
-      "version": "1.3.7",
+      "version": "1.3.8",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/pikpak-circle.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/pikpakfans.js"
