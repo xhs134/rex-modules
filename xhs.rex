@@ -10,7 +10,7 @@
       "title": "国产-91短视频",
       "description": "91短视频（自建）· 短视频（最新/美女正妹/91大神/国产高清/国产AV/门事件/大象传媒/情趣综艺）/ AV电影（最新/无码/中字/动漫/经典三级/欧美性爱/AV解说/女优）/ 搜索，女优可按人选片，封面走自建中转",
       "requiredVersion": "0.0.7",
-      "version": "1.1.13",
+      "version": "1.1.14",
       "author": "小花生",
       "icon": "https://icon-2.ee.frcfwb.cn/no/icon-192x192.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/91short.js"
@@ -20,7 +20,7 @@
       "title": "国产-每日大赛",
       "description": "每日大赛（mrds66）· 最新/分类/搜索 · 列表已过滤广告与站务推广卡，详情封面与列表一致、只保留视频流",
       "requiredVersion": "0.0.7",
-      "version": "1.0.22",
+      "version": "1.0.23",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/mrds.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/mrds66.js"
@@ -40,7 +40,7 @@
       "title": "AV&国产-推特视频",
       "description": "TwiHub 推特视频排行榜 · 最新/24小时/7日/30日 + 搜索 · 详情只有视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "author": "小花生",
       "icon": "https://twihub.link/apple-touch-icon.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/twihub.js"
@@ -70,7 +70,7 @@
       "title": "国产-57吃瓜",
       "description": "57吃瓜网（自建）· 首页最新/热门/成人AI短剧/今日吃瓜/每日大赛/网红黑料/网黄合集/出轨劈腿/直播擦边/社会事件/明星八卦/标签/搜索 · 详情只放视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/57cg.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/57cg.js"
@@ -90,7 +90,7 @@
       "title": "国产-麻豆视频",
       "description": "麻豆（自建）· 最新/麻豆传媒/番外篇/花絮/其他原创企划/热门标签/点赞排行/搜索 · 详情只放视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/madou.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/madou.js"
