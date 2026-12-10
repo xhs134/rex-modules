@@ -120,7 +120,7 @@
       "title": "AV-LTX资源库",
       "description": "Jasna-LTX 去码资源库（评分/热门/推荐/最新入库/中文字幕/磁力/搜索）· 115 云下载后直接播 · 需填 115 Cookie",
       "requiredVersion": "0.0.7",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/ltx115.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/ltx115.js"
