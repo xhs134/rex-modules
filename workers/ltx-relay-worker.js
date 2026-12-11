@@ -1,4 +1,4 @@
-// ltx-relay v1.1.20 — Jasna-LTX catalog relay for Rex module
+// ltx-relay v1.1.21 — Jasna-LTX catalog relay for Rex module
 // Data: qun950303/jasna-ltx mirror (data/movies.json), refreshed hourly.
 // v1.1.0: slim cache + stale-while-revalidate + precomputed sorts + edge-cached /items,
 // so cold isolates answer fast instead of re-fetching/parsing the 13MB source per request.
@@ -156,6 +156,62 @@ function matches(it, q, genreNames) {
   return false;
 }
 
+
+const AUTH115_HTML = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>115 扫码登录</title>
+<style>body{font-family:-apple-system,sans-serif;background:#f4f5f7;color:#1c1e21;margin:0;padding:20px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7280;font-size:14px;line-height:1.6}.card{background:#fff;border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.opt{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid #eef0f2;font-size:16px;cursor:pointer}.opt:last-child{border-bottom:none}.rec{color:#7c5cff;font-size:12px;border:1px solid #7c5cff;border-radius:8px;padding:2px 6px}#qrwrap{text-align:center;display:none}#qr{width:240px;height:240px}#st{font-size:15px;margin-top:10px}.hint{color:#6b7280;font-size:13px;line-height:1.7;margin-top:12px}button{background:#7c5cff;color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:16px;margin-top:14px}textarea{width:100%;height:80px;font-size:12px;margin-top:10px}</style></head>
+<body><h1>115 扫码登录</h1><div class="sub">选择客户端后，用 115 App 扫码确认。建议选不常用的客户端，登录可能使同账号的同类设备下线。</div>
+<div class="card" id="pick">
+<div class="opt" data-app="alipaymini"><span>115生活（支付宝小程序）</span><span class="rec">推荐</span></div>
+<div class="opt" data-app="wechatmini"><span>115生活（微信小程序）</span><span>›</span></div>
+<div class="opt" data-app="android"><span>115生活（Android端）</span><span>›</span></div>
+<div class="opt" data-app="115android"><span>115（Android端）</span><span>›</span></div>
+<div class="opt" data-app="ios"><span>115生活（iOS端）</span><span>›</span></div>
+<div class="opt" data-app="115ios"><span>115（iOS端）</span><span>›</span></div>
+<div class="opt" data-app="115ipad"><span>115（iPad端）</span><span>›</span></div>
+<div class="opt" data-app="qandroid"><span>115管理（Android端）</span><span>›</span></div>
+<div class="opt" data-app="qios"><span>115管理（iOS端）</span><span>›</span></div>
+</div>
+<div class="card" id="qrwrap"><img id="qr" alt="登录二维码"><div id="st">正在生成二维码…</div>
+<div class="hint">同一台手机：先截图保存二维码，再打开 115 App「扫一扫」从相册选择截图；或用另一台设备扫码。</div>
+<button id="again" style="display:none">重新生成二维码</button>
+<div id="done" style="display:none"><div class="hint">登录成功。若未自动返回 Rex，可复制下面 Cookie 手动填入模块设置：</div><textarea id="ck" readonly></textarea><button id="copy">复制 Cookie</button></div>
+</div>
+<script>
+var app="alipaymini",tok=null,timer=null;
+function $(id){return document.getElementById(id)}
+document.querySelectorAll(".opt").forEach(function(el){el.onclick=function(){app=el.getAttribute("data-app");$("pick").style.display="none";$("qrwrap").style.display="block";start()}});
+$("again").onclick=function(){$("again").style.display="none";start()};
+$("copy").onclick=function(){$("ck").select();document.execCommand("copy");$("copy").textContent="已复制"};
+async function start(){
+ $("st").textContent="正在生成二维码…";
+ try{tok=await (await fetch("/qr/token")).json()}catch(e){$("st").textContent="生成失败，请重试";$("again").style.display="inline-block";return}
+ if(!tok.uid){$("st").textContent="生成失败，请重试";$("again").style.display="inline-block";return}
+ $("qr").src="https://qrcodeapi.115.com/api/1.0/web/1.0/qrcode?qrfrom=1&client=0d&uid="+encodeURIComponent(tok.uid);
+ $("st").textContent="等待扫码…";
+ poll();
+}
+async function poll(){
+ clearTimeout(timer);
+ var j=null;
+ try{j=await (await fetch("/qr/status?uid="+encodeURIComponent(tok.uid)+"&time="+encodeURIComponent(tok.time)+"&sign="+encodeURIComponent(tok.sign))).json()}catch(e){}
+ var st=j&&j.data?j.data.status:0;
+ if(st===1){$("st").textContent="已扫码，请在 115 App 里确认登录";timer=setTimeout(poll,1500);return}
+ if(st===2){$("st").textContent="已确认，正在登录…";login();return}
+ if(st===-1){$("st").textContent="已取消登录";$("again").style.display="inline-block";return}
+ if(st===-2){$("st").textContent="二维码已过期";$("again").style.display="inline-block";return}
+ timer=setTimeout(poll,1500);
+}
+async function login(){
+ var j=null;
+ try{j=await (await fetch("/qr/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:tok.uid,app:app})})).json()}catch(e){}
+ if(!j||!j.cookie){$("st").textContent="登录失败："+((j&&j.error)||"请重试");$("again").style.display="inline-block";return}
+ $("st").textContent="登录成功，正在返回 Rex…";
+ $("ck").value=j.cookie;$("done").style.display="block";
+ var cb=new URLSearchParams(location.search).get("callback");
+ if(cb){var t=new URL(cb);t.searchParams.set("cookie",j.cookie);location.href=t.toString()}
+}
+</script></body></html>`;
+
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "max-age=300" } });
 }
@@ -239,8 +295,39 @@ export default {
         if (ctx) ctx.waitUntil(caches.default.put(cKey, out.clone()));
         return out;
       }
+
+      if (u.pathname === "/auth115") {
+        return new Response(AUTH115_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+      }
+      if (u.pathname === "/qr/token") {
+        const r = await fetch("https://qrcodeapi.115.com/api/1.0/web/1.0/token/", { headers: { "User-Agent": "Mozilla/5.0" } });
+        const j = await r.json().catch(() => null);
+        if (!j || !j.data) return json({ error: "token failed" }, 502);
+        return json({ uid: j.data.uid, time: j.data.time, sign: j.data.sign, qrcode: j.data.qrcode });
+      }
+      if (u.pathname === "/qr/status") {
+        const q = new URLSearchParams({ uid: u.searchParams.get("uid") || "", time: u.searchParams.get("time") || "", sign: u.searchParams.get("sign") || "" });
+        const r = await fetch("https://qrcodeapi.115.com/get/status/?" + q.toString(), { headers: { "User-Agent": "Mozilla/5.0" } });
+        const j = await r.json().catch(() => null);
+        if (!j) return json({ error: "status failed" }, 502);
+        return json(j);
+      }
+      if (u.pathname === "/qr/login" && req.method === "POST") {
+        const body = await req.json().catch(() => ({}));
+        const uid = String(body.uid || "");
+        let app = String(body.app || "alipaymini");
+        const UA = { ios: "UPhone/1.0.0", qios: "OfficePhone/1.0.0", ipad: "UPad/1.0.0", qipad: "OfficePad/1.0.0" };
+        const headers = { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA[app] || "Mozilla/5.0" };
+        if (UA[app]) app = "ios";
+        const r = await fetch("https://qrcodeapi.115.com/app/1.0/" + app + "/1.0/login/qrcode/", { method: "POST", headers, body: "account=" + encodeURIComponent(uid) });
+        const j = await r.json().catch(() => null);
+        if (!j) return json({ error: "login failed" }, 502);
+        const ck = (j.data && j.data.cookie) || {};
+        const cookie = Object.keys(ck).map(k => k + "=" + ck[k]).join("; ");
+        return json({ state: j.state, error: j.error || "", cookie, user_name: (j.data && j.data.user_name) || "" });
+      }
       const data = await loadData(ctx);
-      if (u.pathname === "/health") return json({ ok: true, version: "1.1.20", total: data.items.length, updated_at: data.updated_at });
+      if (u.pathname === "/health") return json({ ok: true, version: "1.1.21", total: data.items.length, updated_at: data.updated_at });
       if (u.pathname === "/items") {
         const p = u.searchParams;
         const sort = SORTS[p.get("sort")] ? p.get("sort") : "score";
