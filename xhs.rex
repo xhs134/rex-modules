@@ -20,7 +20,7 @@
       "title": "国产-每日大赛",
       "description": "每日大赛（mrds66）· 最新/分类/搜索 · 列表已过滤广告与站务推广卡，详情封面与列表一致、只保留视频流",
       "requiredVersion": "0.0.7",
-      "version": "1.0.27",
+      "version": "1.0.28",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/mrds.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/mrds66.js"
@@ -50,7 +50,7 @@
       "title": "国产-51吃瓜",
       "description": "51吃瓜网 · 首页/今日吃瓜/AI短剧/全站分类 + 搜索 · 详情只保留视频流，封面为加密图需自备中转",
       "requiredVersion": "0.0.7",
-      "version": "1.4.9",
+      "version": "1.4.10",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/51cg.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/chigua.js"
