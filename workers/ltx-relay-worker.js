@@ -1,11 +1,11 @@
-// ltx-relay v1.1.22 — Jasna-LTX catalog relay for Rex module
+// ltx-relay v1.1.23 — Jasna-LTX catalog relay for Rex module
 // Data: qun950303/jasna-ltx mirror (data/movies.json), refreshed hourly.
 // v1.1.0: slim cache + stale-while-revalidate + precomputed sorts + edge-cached /items,
 // so cold isolates answer fast instead of re-fetching/parsing the 13MB source per request.
 const SRC = "https://raw.githubusercontent.com/qun950303/jasna-ltx/main/data/movies.json";
 const TREND_SRC = "https://raw.githubusercontent.com/xhs134/rex-modules/main/data/ltx-trending.json";
 const TTL = 3600 * 1000;
-const SLIM_KEY = "https://ltx-relay.cache/slim-v9";
+const SLIM_KEY = "https://ltx-relay.cache/slim-v10"; // bump on sort-shape changes so new code never serves old-shape cached data
 let MEM = null; // {at, data}
 
 function dmmCover(code) {
@@ -338,14 +338,14 @@ export default {
         return json({ state: j.state, error: j.error || "", cookie, user_name: (j.data && j.data.user_name) || "" });
       }
       const data = await loadData(ctx);
-      if (u.pathname === "/health") return json({ ok: true, version: "1.1.22", total: data.items.length, updated_at: data.updated_at });
+      if (u.pathname === "/health") return json({ ok: true, version: "1.1.23", total: data.items.length, updated_at: data.updated_at });
       if (u.pathname === "/items") {
         const p = u.searchParams;
         const sort = SORTS[p.get("sort")] ? p.get("sort") : "score";
         const page = Math.max(1, parseInt(p.get("page") || "1"));
         const per = Math.min(100, Math.max(1, parseInt(p.get("per") || "60")));
         const genre = p.get("genre"), maker = p.get("maker"), actor = p.get("actor"), q = p.get("q"), type = p.get("type"), sub = p.get("sub");
-        let list = (data.sorted[sort] || []).map(code => data.byCode[code]).filter(Boolean);
+        let list = (data.sorted[sort] || data.sorted.score || []).map(code => data.byCode[code]).filter(Boolean);
         if (genre) list = list.filter(it => (it.genres || []).includes(genre));
         if (maker) list = list.filter(it => it.maker === maker);
         if (actor) list = list.filter(it => (it.actors || []).includes(actor));
