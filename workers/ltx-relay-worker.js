@@ -1,4 +1,4 @@
-// ltx-relay v1.1.21 — Jasna-LTX catalog relay for Rex module
+// ltx-relay v1.1.22 — Jasna-LTX catalog relay for Rex module
 // Data: qun950303/jasna-ltx mirror (data/movies.json), refreshed hourly.
 // v1.1.0: slim cache + stale-while-revalidate + precomputed sorts + edge-cached /items,
 // so cold isolates answer fast instead of re-fetching/parsing the 13MB source per request.
@@ -46,6 +46,9 @@ const SORTS = {
   hotweek: (a, b) => hotScore(b) - hotScore(a),
   hotmonth: (a, b) => hotScore(b) - hotScore(a),
   rec: (a, b) => (b.lists || 0) - (a.lists || 0) || (b.score || 0) - (a.score || 0),
+  scoreday: (a, b) => (b.score || 0) - (a.score || 0) || (b.votes || 0) - (a.votes || 0),
+  scoreweek: (a, b) => (b.score || 0) - (a.score || 0) || (b.votes || 0) - (a.votes || 0),
+  scoremonth: (a, b) => (b.score || 0) - (a.score || 0) || (b.votes || 0) - (a.votes || 0),
   new: (a, b) => (b.added_at || 0) - (a.added_at || 0),
   date: (a, b) => String(b.date || "").localeCompare(String(a.date || "")),
   size: (a, b) => (b.size || 0) - (a.size || 0)
@@ -73,11 +76,19 @@ function build(raw, trend) {
     const rest = visible.filter(it => !inSet.has(it.code)).sort(SORTS.hot);
     sorted[k] = inWin.concat(rest).map(it => it.code);
   }
+  // Site score windows rank recent additions by score first (今日 = 近24h 入库高分优先).
+  const scoreWindows = { scoreday: 48 * 3600e3, scoreweek: 7 * 86400e3, scoremonth: 30 * 86400e3 };
+  for (const k of Object.keys(scoreWindows)) {
+    const inWin = visible.filter(it => nowMs - (it.added_at || 0) < scoreWindows[k]).sort(SORTS.score);
+    const inSet = new Set(inWin.map(it => it.code));
+    const rest = visible.filter(it => !inSet.has(it.code)).sort(SORTS.score);
+    sorted[k] = inWin.concat(rest).map(it => it.code);
+  }
   // Overlay the site's live trending order when a fresh scrape exists:
   // scraped codes lead in site order, everything else keeps the window order.
   if (trend && trend.updated_at && Date.now() - trend.updated_at < 12 * 3600e3) {
     const byCodeSet = new Set(visible.map(it => it.code));
-    const overlay = { hotday: trend.day, hotweek: trend.week, hotmonth: trend.month, score: trend.score, rec: trend.rec, new: trend.newest, date: trend.date };
+    const overlay = { hotday: trend.day, hotweek: trend.week, hotmonth: trend.month, score: trend.scoreDay || trend.score, scoreday: trend.scoreDay || trend.score, scoreweek: trend.scoreWeek, scoremonth: trend.scoreMonth, rec: trend.rec, new: trend.newest, date: trend.date };
     for (const k of Object.keys(overlay)) {
       const codes = (overlay[k] || []).filter(c => byCodeSet.has(c));
       if (!codes.length) continue;
@@ -327,7 +338,7 @@ export default {
         return json({ state: j.state, error: j.error || "", cookie, user_name: (j.data && j.data.user_name) || "" });
       }
       const data = await loadData(ctx);
-      if (u.pathname === "/health") return json({ ok: true, version: "1.1.21", total: data.items.length, updated_at: data.updated_at });
+      if (u.pathname === "/health") return json({ ok: true, version: "1.1.22", total: data.items.length, updated_at: data.updated_at });
       if (u.pathname === "/items") {
         const p = u.searchParams;
         const sort = SORTS[p.get("sort")] ? p.get("sort") : "score";
