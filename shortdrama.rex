@@ -2,6 +2,8 @@
   "name": "𝓢𝓱𝓸𝓻𝓽𝓓𝓻𝓪𝓶𝓪",
   "title": "𝓢𝓱𝓸𝓻𝓽𝓓𝓻𝓪𝓶𝓪",
   "description": "小花生自建短剧模块合集（红果短剧）",
+  "icon": "https://xhs-icons.hsf134520.workers.dev/shortdrama-collection.png",
+  "logo": "https://xhs-icons.hsf134520.workers.dev/shortdrama-collection.png",
   "widgets": [
     {
       "id": "forward.hongguo.xhs",
