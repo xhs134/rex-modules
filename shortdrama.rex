@@ -10,7 +10,7 @@
       "title": "红果短剧",
       "description": "红果短剧（自建）· 推荐/排行榜/最新上新/分类筛选（真人剧·漫剧·AI剧）/搜索 · 全集带逐集封面 · 需自建后端（VPS）",
       "requiredVersion": "0.0.7",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": "小花生",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/hongguo.js"
     }
