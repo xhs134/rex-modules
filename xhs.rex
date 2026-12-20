@@ -80,7 +80,7 @@
       "title": "国产-肉视频",
       "description": "肉视频（自建）· 首页推荐/最新/热门/短剧/自拍流出/国产AV/探花/日本/麻豆传媒/OnlyFans/标签/搜索 · 直连取流、详情只放视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/rou07.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/rou07.js"
