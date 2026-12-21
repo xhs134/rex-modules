@@ -50,7 +50,7 @@
       "title": "AV&国产-TwiXive推特榜",
       "description": "TwiXive 推特视频保存榜 · 最新/趋势/24小时/3天/7天榜/趋势作者/Reels · 作者可点开全部作品，详情只有视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "小花生",
       "icon": "https://assets.twixive.net/apple-touch-icon.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/twixive.js"
