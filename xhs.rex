@@ -46,6 +46,16 @@
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/twihub.js"
     },
     {
+      "id": "forward.twixive.xhs",
+      "title": "AV&国产-TwiXive推特榜",
+      "description": "TwiXive 推特视频保存榜 · 最新/趋势/24小时/3天/7天榜/趋势作者/Reels · 作者可点开全部作品，详情只有视频流、封面与列表一致",
+      "requiredVersion": "0.0.7",
+      "version": "1.0.0",
+      "author": "小花生",
+      "icon": "https://assets.twixive.net/apple-touch-icon.png",
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/twixive.js"
+    },
+    {
       "id": "forward.chigua.xhs",
       "title": "国产-51吃瓜",
       "description": "51吃瓜网 · 首页/今日吃瓜/AI短剧/全站分类 + 搜索 · 详情只保留视频流，封面为加密图需自备中转",
