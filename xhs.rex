@@ -158,9 +158,9 @@
     {
       "id": "forward.xhongyan.xhs",
       "title": "国产-X红颜",
-      "description": "X红颜 · 最新/精选/原档/onlyfans/网黄/品牌/标签 + 搜索，详情剧照与相关推荐，封面与列表一致",
+      "description": "X红颜 · 最新/原档/onlyfans/网黄/品牌 + 搜索，详情剧照与相关推荐，封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/xhongyan.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/xhongyan.js"
