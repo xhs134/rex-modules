@@ -70,7 +70,7 @@
       "title": "短剧-黄果短剧",
       "description": "黄果短剧（自建）· 热门推荐视频/最近上新/黄果原创/AI短剧/AI漫剧/排行榜/专题/标签/搜索，封面走自建中转解密，播放现取签名流",
       "requiredVersion": "0.0.7",
-      "version": "1.1.6",
+      "version": "1.1.7",
       "author": "小花生",
       "icon": "https://huangguoai.com/apple-touch-icon.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/huangguoai.js"
