@@ -1,7 +1,7 @@
 {
   "name": "小花生自建模块",
   "title": "小花生自建模块",
-  "description": "自建 Rex 模块合集（91短视频 / 每日大赛 / 91Porn / 推特视频 / 51吃瓜 / 黄果短剧 / 57吃瓜 / 肉视频 / 麻豆 / 探花91精选）",
+  "description": "自建 Rex 模块合集（91短视频 / 每日大赛 / 91Porn / 推特视频 / TwiXive推特榜 / 51吃瓜 / 黄果短剧 / 57吃瓜 / 肉视频 / 麻豆 / 探花91精选 / PikPak资源导航 / LTX资源库 / PimpBunny / 糖心Vlog / X红颜）",
   "icon": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
   "logo": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
   "widgets": [
