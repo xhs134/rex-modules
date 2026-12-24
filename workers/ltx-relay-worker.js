@@ -1,4 +1,4 @@
-// ltx-relay v1.1.27 — Jasna-LTX catalog relay for Rex module
+// ltx-relay v1.1.28 — Jasna-LTX catalog relay for Rex module
 // Data: qun950303/jasna-ltx mirror (data/movies.json), refreshed hourly.
 // v1.1.0: slim cache + stale-while-revalidate + precomputed sorts + edge-cached /items,
 // so cold isolates answer fast instead of re-fetching/parsing the 13MB source per request.
@@ -284,7 +284,7 @@ export default {
         let th;
         try { th = new URL(target).host; } catch (e) { return json({ error: "bad u" }, 400); }
         if (!(th.endsWith(".jdbstatic.com") || th === "jdbstatic.com" || th === "pics.dmm.co.jp")) return json({ error: "host not allowed" }, 403);
-        const cKey = req.url + "&cv=7";
+        const cKey = req.url + "&cv=8";
         const cHit = await caches.default.match(cKey);
         if (cHit) return cHit;
         const code = u.searchParams.get("code") || "";
@@ -294,13 +294,18 @@ export default {
         // spread, future hosts): crop the right-hand front cover first.
         // Landscape results are rejected below, so a full DVD spread can
         // never reach the list/detail cards from any entry point.
-        try { tries.push(frontCrop(target)); } catch (e) {}
+        // DMM target: wsrv.nl blocks pics.dmm.co.jp by policy (400), so the
+        // crop tries are dead for this host. The real cid (with maker prefix
+        // like 53) is in the target path; its ps.jpg is the portrait front.
+        let dmmPs = "";
+        try {
+          const dm = /^\/digital\/video\/([a-z0-9_]+)\/\1(?:pl|ps|pt)\.jpg$/i.exec(new URL(target).pathname);
+          if (dm) dmmPs = "https://pics.dmm.co.jp/digital/video/" + dm[1] + "/" + dm[1] + "ps.jpg";
+        } catch (e) {}
+        if (dmmPs) tries.push(dmmPs);
+        else { try { tries.push(frontCrop(target)); } catch (e) {} }
         if (m) {
           const s = m[1].toLowerCase(), n = m[2].padStart(5, "0");
-          for (const pre of ["", "1", "118"]) {
-            const cid = pre + s + n;
-            tries.push(frontCrop("https://pics.dmm.co.jp/digital/video/" + cid + "/" + cid + "pl.jpg"));
-          }
           for (const pre of ["", "1", "118"]) {
             const cid = pre + s + n;
             tries.push("https://pics.dmm.co.jp/digital/video/" + cid + "/" + cid + "ps.jpg");
@@ -329,7 +334,7 @@ export default {
           } catch (e) {}
         }
         if (!r && best) { r = best; rBody = bestBody; }
-        if (!r) return new Response(null, { status: 302, headers: { Location: tries[0], "Cache-Control": "max-age=600" } }); // last resort: phone-side front crop, never a spread
+        if (!r) return new Response(null, { status: 302, headers: { Location: dmmPs || tries[0], "Cache-Control": "max-age=600" } }); // last resort: DMM ps front, else phone-side front crop; never a spread
         // Worker-side weserv fetch is unreliable; if we fell back to a full
         // spread but a jdbstatic source exists, redirect the phone to the
         // front-cover crop instead.
@@ -370,7 +375,7 @@ export default {
         return json({ state: j.state, error: j.error || "", cookie, user_name: (j.data && j.data.user_name) || "" });
       }
       const data = await loadData(ctx);
-      if (u.pathname === "/health") return json({ ok: true, version: "1.1.27", total: data.items.length, updated_at: data.updated_at });
+      if (u.pathname === "/health") return json({ ok: true, version: "1.1.28", total: data.items.length, updated_at: data.updated_at });
       if (u.pathname === "/items") {
         const p = u.searchParams;
         const sort = SORTS[p.get("sort")] ? p.get("sort") : "score";
