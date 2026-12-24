@@ -1,7 +1,7 @@
 {
   "name": "小花生自建模块",
   "title": "小花生自建模块",
-  "description": "自建 Rex 模块合集（91短视频 / 每日大赛 / 91Porn / 推特视频 / TwiXive推特榜 / 51吃瓜 / 黄果短剧 / 57吃瓜 / 肉视频 / 麻豆 / 探花91精选 / PikPak资源导航 / LTX资源库 / PimpBunny / 糖心Vlog / X红颜）",
+  "description": "自建 Rex 模块合集（91短视频 / 每日大赛 / 91Porn / 推特视频 / TwiXive推特榜 / 51吃瓜 / 黄果短剧 / 57吃瓜 / 肉视频 / 麻豆 / 探花91精选 / PikPak资源导航 / LTX资源库 / PimpBunny / 糖心Vlog / X红颜 / 51Fans）",
   "icon": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
   "logo": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
   "widgets": [
@@ -164,6 +164,16 @@
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/xhongyan2.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/xhongyan.js"
+    },
+    {
+      "id": "forward.51fans.xhs",
+      "title": "国产-51Fans",
+      "description": "51Fans（自建）· 首页/热门/今日更新/分类/博主/热搜/标签/往期/收藏/搜索 · 合集展开分集、每集剧照、演员点开全部作品、副标题时长·更新时间",
+      "requiredVersion": "0.0.9",
+      "version": "1.0.0",
+      "author": "小花生",
+      "icon": "https://xhs-icons.hsf134520.workers.dev/51fans.png",
+      "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/51fans.js"
     }
   ]
 }
