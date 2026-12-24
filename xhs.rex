@@ -80,7 +80,7 @@
       "title": "国产-57吃瓜",
       "description": "57吃瓜网（自建）· 首页最新/热门/成人AI短剧/今日吃瓜/每日大赛/网红黑料/网黄合集/出轨劈腿/直播擦边/社会事件/明星八卦/标签/搜索 · 详情只放视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/57cg.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/57cg.js"
