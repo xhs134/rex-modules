@@ -30,7 +30,7 @@
       "title": "国产-91Porn",
       "description": "91Porn（自建）· 91原创/当前最热/本月最热/十分钟以上/二十分钟以上/本月收藏/最近加精/高清/每月最热/本月讨论/收藏最多/搜索 · 列表已过滤诱饵卡，详情封面与列表一致、只保留视频流",
       "requiredVersion": "0.0.7",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/91porn.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/91porn.js"
