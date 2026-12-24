@@ -10,7 +10,7 @@
       "title": "国产-91短视频",
       "description": "91短视频（自建）· 短视频（最新/美女正妹/91大神/国产高清/国产AV/门事件/大象传媒/情趣综艺）/ AV电影（最新/无码/中字/动漫/经典三级/欧美性爱/AV解说/女优）/ 搜索，女优可按人选片，封面走自建中转",
       "requiredVersion": "0.0.7",
-      "version": "1.1.17",
+      "version": "1.1.18",
       "author": "小花生",
       "icon": "https://icon-2.ee.frcfwb.cn/no/icon-192x192.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/91short.js"
@@ -70,7 +70,7 @@
       "title": "短剧-黄果短剧",
       "description": "黄果短剧（自建）· 热门推荐视频/最近上新/黄果原创/AI短剧/AI漫剧/排行榜/专题/标签/搜索，封面走自建中转解密，播放现取签名流",
       "requiredVersion": "0.0.7",
-      "version": "1.1.8",
+      "version": "1.1.9",
       "author": "小花生",
       "icon": "https://huangguoai.com/apple-touch-icon.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/huangguoai.js"
@@ -90,7 +90,7 @@
       "title": "国产-肉视频",
       "description": "肉视频（自建）· 首页推荐/最新/热门/短剧/自拍流出/国产AV/探花/日本/麻豆传媒/OnlyFans/标签/搜索 · 直连取流、详情只放视频流、封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/rou07.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/rou07.js"
@@ -110,7 +110,7 @@
       "title": "国产-探花91精选",
       "description": "探花91精选（自建）",
       "requiredVersion": "0.0.7",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": "小花生",
       "icon": "https://raw.githubusercontent.com/xhs134/icons/436016e42f9ce48332abd6b1dddb0b3caeb5628c/xhs-collection.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/th91.js"
@@ -120,7 +120,7 @@
       "title": "AV-PikPak资源导航",
       "description": "PikPak 分享资源目录（MyFans/OnlyFans/FC2/Twitter/Cosplay/华语名优/日本AV/AI短剧）· 点开直接播 · 支持扫码登录",
       "requiredVersion": "0.0.7",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/pikpak-circle.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/pikpakfans.js"
@@ -160,7 +160,7 @@
       "title": "国产-X红颜",
       "description": "X红颜 · 最新/原档/onlyfans/网黄/品牌 + 搜索，详情剧照与相关推荐，封面与列表一致",
       "requiredVersion": "0.0.7",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "小花生",
       "icon": "https://xhs-icons.hsf134520.workers.dev/xhongyan2.png",
       "url": "https://raw.githubusercontent.com/xhs134/rex-modules/main/modules/xhongyan.js"
