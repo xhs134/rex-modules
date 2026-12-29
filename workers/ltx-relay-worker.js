@@ -229,7 +229,7 @@ const AUTH115_HTML = `<!doctype html><html lang="zh-CN"><head><meta charset="utf
 <div class="card" id="qrwrap"><img id="qr" alt="登录二维码"><div id="st">正在生成二维码…</div>
 <div class="hint">同一台手机：先截图保存二维码，再打开 115 App「扫一扫」从相册选择截图；或用另一台设备扫码。</div>
 <button id="again" style="display:none">重新生成二维码</button>
-<div id="done" style="display:none"><div class="hint">登录成功。若未自动返回 Rex，可复制下面 Cookie 手动填入模块设置：</div><textarea id="ck" readonly></textarea><button id="copy">复制 Cookie</button></div>
+<div id="done" style="display:none"><div class="hint">登录成功。点下面按钮返回 Rex，Cookie 会自动填入模块设置；若仍未自动填入，可复制 Cookie 手动填：</div><button id="back" style="display:block;width:100%">返回 Rex 自动填入</button><textarea id="ck" readonly></textarea><button id="copy">复制 Cookie</button></div>
 </div>
 <script>
 var app="alipaymini",tok=null,timer=null;
@@ -263,7 +263,9 @@ async function login(){
  $("st").textContent="登录成功，正在返回 Rex…";
  $("ck").value=j.cookie;$("done").style.display="block";
  var cb=new URLSearchParams(location.search).get("callback");
- if(cb){var t=new URL(cb);t.searchParams.set("cookie",j.cookie);location.href=t.toString()}
+ function goBack(){if(!cb)return;var t=new URL(cb);t.searchParams.set("cookie",j.cookie);location.href=t.toString()}
+ $("back").onclick=goBack;
+ if(cb){setTimeout(goBack,600)}
 }
 </script></body></html>`;
 
@@ -371,11 +373,11 @@ export default {
         const j = await r.json().catch(() => null);
         if (!j) return json({ error: "login failed" }, 502);
         const ck = (j.data && j.data.cookie) || {};
-        const cookie = Object.keys(ck).map(k => k + "=" + ck[k]).join("; ");
+        const cookie = Object.keys(ck).map(k => k.toUpperCase() + "=" + ck[k]).join("; ");
         return json({ state: j.state, error: j.error || "", cookie, user_name: (j.data && j.data.user_name) || "" });
       }
       const data = await loadData(ctx);
-      if (u.pathname === "/health") return json({ ok: true, version: "1.1.28", total: data.items.length, updated_at: data.updated_at });
+      if (u.pathname === "/health") return json({ ok: true, version: "1.1.29", total: data.items.length, updated_at: data.updated_at });
       if (u.pathname === "/items") {
         const p = u.searchParams;
         const sort = SORTS[p.get("sort")] ? p.get("sort") : "score";
